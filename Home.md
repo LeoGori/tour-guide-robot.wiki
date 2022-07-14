@@ -1,1 +1,1 @@
-Welcome to the tour-guide-robot wiki!
+[installation instructions](https://github.com/hsp-iit/tour-guide-robot/wiki/build-and-start-simulation)
