@@ -1,1 +1,1 @@
-[installation instructions](https://github.com/hsp-iit/tour-guide-robot/wiki/build-and-start-simulation)
+[Getting Started](https://github.com/hsp-iit/tour-guide-robot/wiki/Build-the-docker-image-and-run-the-simulation)
