@@ -2,7 +2,8 @@ This issue serves the only purpose of storing a set of instructions to launch th
 
 - Open a terminal on R1LAPTOP3 (which obviously has to be connected to the robot wifi)
 - Open four different tabs (let's call them tab1, tab2, tab3 and tab4)
-  - tab 1) run `sudo systemctl start openvpn@server` this should be started on laptop1
+  - tab 1) 
+    - run `sudo systemctl start openvpn@server` this should be started on laptop1
   - tab 2)
     - tab2.1) run `ssh r1-user-vpn@192.168.100.10`
     - tab2.2) run `tmux new -s r1-base-vpn`
