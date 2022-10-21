@@ -13,6 +13,7 @@
 - To save the map run: `ros2 run nav2_map_server map_saver_cli -f YOUR_DIRECTORY`
 - For example: `ros2 run nav2_map_server map_saver_cli -f /home/user1/test_map`
 - The saving will create two files: a pgm and a yaml. The yaml points to the pgm so be sure when changing directory to edit the yaml.
+- Alternatively, load the SlamToolboxPlugin panel inside rviz (menu->panels->add new panel) and use "Save map" to save a pgm+yaml map and "Serialize map" to save a pose graph (`.data` + .posegraph` files)
 
 ### Tips for mapping
 - The biggest source of error while mapping on R1 is the odometry. To try and minimize the error avoid rotations. Try to move straight for as long as possible and instead of differential turns, try to spin on the spot. Long straight paths are ideal.
