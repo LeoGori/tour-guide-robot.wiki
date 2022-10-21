@@ -18,3 +18,4 @@
 ### Tips for mapping
 - The biggest source of error while mapping on R1 is the odometry. To try and minimize the error avoid rotations. Try to move straight for as long as possible and instead of differential turns, try to spin on the spot. Long straight paths are ideal.
 - To maximize matching, its ideal when exploring a new area to always have a reference of the previous area in the lidar. That means that instead of making a corner in a new area, try to look at the previous area walls while you enter the new.
+- It is important to "close loops" as often as possible by revisiting previously visited areas, that can be recognized by the SLAM algorithm.
