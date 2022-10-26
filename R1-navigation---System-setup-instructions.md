@@ -163,3 +163,5 @@ If the joystick light should ever come off, stop the `joystickCtrl` executable o
 $> tmux a -t joystick
 ```
 and pressing `Ctrl+C`. Restart then the joystick executable (see [r1-base](#2a-r1-base) section) and detach from the tmux session.
+
+Now go back to yarpmanager and reconnect the joystick port to the baseControl one.
