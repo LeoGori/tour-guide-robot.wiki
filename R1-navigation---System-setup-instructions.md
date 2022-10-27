@@ -11,14 +11,20 @@ On your setup laptop, open 3 terminals.
 
 The first one will be for the robot base. The second one will be for the torso's board and the third one for the docker container that will have to run on the laptop
 
+
+
 ## 2.a r1-base
 On the first terminal connect to the base (192.168.100.10) via ssh with `-X` to enable the graphical interface and simply launch `terminator`
 
-For convenience, divide this newly opened terminal in three. In the first "sub-terminal" launch a new `tmux` instance by typing
+For convenience, divide this newly opened terminal in three (either right click inside the terminator and select "Split vertically/horizontally" or press `Ctrl+Shift+E` or `Ctrl+Shift+O` for splitting vertically or horizontally). In the first "sub-terminal" launch a new `tmux` instance by typing
 ```
 $> tmux new -s yarpserver
 ```
-Now, launch the yarp server and, once it's up and rolling, press `Ctrl`+`b` and then `d`.
+Now, launch the yarp server inside this new command line
+```
+$> yarpserver
+```
+Once it's up and rolling, press `Ctrl`+`b` and then `d`.
 On the second "sub-terminal" open another tmux session
 ```
 $> tmux new -s dockerbase
@@ -43,11 +49,19 @@ In last "sub-terminal" open again another tmux session
 ```
 $> tmux new -s joystick
 ```
-Turn on the joystick (by long pressing the `XBox` button) and, once the green light on the pad is steadily on, go to the previously opened tmux session and type
+- For the xbox 360 pad: Turn on the joystick (by long pressing the `XBox` button) and, once the green light on the pad is steadily on, go to the previously opened tmux session and type
+
 ```
 $> joystickCtrl --context navigation2 --from joystick_cer_linux_high_speed_xbox.ini --force_configuration --GENERAL::outputPortName /joystickCtrl:o
 ```
-and detach from the tmux session (press `Ctrl`+`b` and then `d`).
+
+- For the stratus steelseries: move the switch on the backside of the controller on ON and check whether or not the for LEDs on the front are blinking or not and then go to the previously opened tmux session and type
+
+```
+$> joystickCtrl --context navigation2 --from joystick_cer_linux_high_speed_stratus.ini --force_configuration --GENERAL::outputPortName /joystickCtrl:o
+```
+
+In either one of the previous cases, detach from the tmux session (press `Ctrl`+`b` and then `d`).
 
 
 ## 2.b r1-torso1
@@ -118,10 +132,43 @@ $> yarpmanager
 Once everything is set up, you need to start all the various modules.
 Go to yarp manager, open the application `Navigation_ROS2_R1SN001` and run all the applications, except `joystickCtrl` that you already started on `r1-base` terminal.
 
+Always remember to launch one module at the time and wait for the red icon shown for every module to become green beforse starting the other applications. Given that, read the following lines before starting any module if you are following this tutorial for the first time.
+
 ## 3.a Tips for starting the yarprobotinterface
 Since the robot is going to do a series of movements in order to calibrate itself, before launching on yarpmanager the yarprobotinterface, move the robot away from obstacles in order to avoid collisions.
 
 Once you hit `run` on yarpmanager for the yarprobot interface wait for the robot to complete its calibration before proceeding with the rest of the modules.
+
+Some times some motors do not start as expected. To check the status of all the motors you can use the `yarpmotorgui`. In the fpollowing collapsed section you will find a set of simple instructions to check the system with this tool.
+
+---
+
+**Beware:** this tool gives you the ability to control each joint of the robot independently. If not used with care can potentially damage the robot. Use it only to check the status of all the robot joints unless you know what you are doing
+
+---
+
+
+<details><summary>Open me</summary>
+<p>
+For convenience open a new tab in the laptop docker terminator terminal (either click with the mouse right button on the terminal and select "Open tab" or, with the terminal on focus, press `Ctrl+Shift+t`), go to the robot configuration folder
+
+```
+$> cd /home/user1/robotology/robots-configuration/R1SN001
+```
+From here run the following command
+
+```
+$> yarpmotorgui
+```
+On the dialog that will appear after launching the command, un-check the `/cer/all_joints` option and click ok.
+
+Once the dialog is opened check all the tab for grey, yellow or red colored joints.
+- Grey means that the joint is disabled. Usually it is presented like that because the joint initialization procedure went wrong and the `yarprobotinterface` disabled it for safety. To make it work again you have to stop `yarprobotinterface` and run it again.
+- Yellow means that the joint is in an idle state. Always minding that if you don't know the system well you should not take any action unless you are supported by someone with more experience, you can hit the "Run" button to see if the joint area turns green. If it doesn't, you can either close the `yarprobotinterface` and try and run it again or, if you do not need the joint for your test, you can leave it in the idle state.
+- Red means that the joint is in a faulty state. If you know the robot and understand what it means, you can try and press the "Idle", wait for the joint area to turn yellow and then press "Run". If it turns green, the joint should be fine. If it doesn't, you can either close the `yarprobotinterface` and try and run it again or, if you do not need the joint for your test, you can leave it in the idle state.
+
+</p>
+</details>
 
 ## 3.b tips for launching pointCloudCreator
 The third module in the yarpmanager app is the `pointCloudCreator`. This module can take some time before being ready to run, so if at a first click on the run button on yarpmanager the module does not start, just wait a little bit.
@@ -132,7 +179,7 @@ Once `rviz2` is opened, verify that you can see the map, the tf tree of the robo
 
 If this doesn't solve the issue, try and stop again the aforementioned modules, got to the `r1-base` terminator, connect to the running docker container and check for `amcl` related processes using `ps aux`. If you find any, just kill them and then try again to run the last five modules of the yarpmanager application.
 
-The last resort, if this last solution doesn't work is to stop every movule in the yarpmanager application, close all the things you opened in this tutorial, shutdown the robot and restart the tutorial from the beginning.
+The last resort, if this last solution doesn't work is to stop every module in the yarpmanager application, close all the things you opened in this tutorial, shutdown the robot and restart the tutorial from the beginning.
 
 ## 3.c Tips for localizing on rviz2
 If do not encounter any issue (or you are able to overcome them) you can now try and localize the robot using the `rviz` `2D Pose estimate` function.
