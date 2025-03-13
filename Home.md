@@ -1,1 +1,1 @@
-Welcome to the tour-guide-robot wiki!
+### [A gentle introduction to R1](https://github.com/LeoGori/tour-guide-robot/wiki/R1-gentle-introduction)
