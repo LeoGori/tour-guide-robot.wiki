@@ -27,9 +27,9 @@ On your setup laptop, open 3 terminals. The first one will be for the robot base
 - On the terminal dedicated to the base with `-X` to enable the graphical interface:
     - ssh into the base
         ```bash
-        ssh -X /r1-base
+        ssh -X r1-base
         ```
-        here, instead of `/r1-base` placeholder, you can use the static IP address related to it, which is supposed to be `192.168.100.10`
+        here, instead of `r1-base` placeholder, you can use the static IP address related to it, which is supposed to be `192.168.100.10`
     - **[OPTIONAL]** For convenience, execute terminator and divide this newly opened terminal in three (either right click inside the terminator and select "Split vertically/horizontally" or press `Ctrl+Shift+E` or `Ctrl+Shift+O` for splitting vertically or horizontally).
     - In the first "sub-terminal", start a tmux session to run the `yarp server` process (the tmux session is supposed to be used for safety purposes. In this way, if the ssh connection breaks for some reason, the processes inside the session will keep going without affecting the state of the system)
         ```bash
@@ -53,9 +53,9 @@ On your setup laptop, open 3 terminals. The first one will be for the robot base
 - On the terminal dedicated to the torso:
     - ssh into the torso with `-X` to enable the graphical interface:
         ```bash
-        ssh -X /r1-torso
+        ssh -X r1-torso
         ```
-        here, instead of `/r1-torso` placeholder, you can use the static IP address related to it, which is supposed to be `192.168.100.20` 
+        here, instead of `r1-torso` placeholder, you can use the static IP address related to it, which is supposed to be `192.168.100.20` 
     - Start a tmux session dedicated for the `torso server` yarp process
         ```bash
         tmux new -s yarprun
@@ -69,9 +69,9 @@ On your setup laptop, open 3 terminals. The first one will be for the robot base
 - On the terminal dedicated to the face:
     - ssh into the face with `-X` to enable the graphical interface:
         ```bash
-        ssh -X /r1-face
+        ssh -X r1-face
         ```
-        here, instead of `/r1-face` placeholder, you can use the static IP address related to it, which is supposed to be `192.168.100.30` 
+        here, instead of `r1-face` placeholder, you can use the static IP address related to it, which is supposed to be `192.168.100.30` 
     - Start a tmux session dedicated for the `face server` yarp process
         ```bash
         tmux new -s yarprun
