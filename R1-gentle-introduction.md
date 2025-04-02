@@ -24,8 +24,8 @@ This section outlines the steps to set up the robot so it’s ready to run your 
 On your setup laptop, open 3 terminals. The first one will be for the robot base. The second one will be for the torso's board and the third one for the docker container that will have to run on the laptop
 
 ### Set up YARP server and clients for communication
-- On the terminal dedicated to the base with `-X` to enable the graphical interface:
-    - ssh into the base
+- On the terminal dedicated to the base:
+    - ssh into the base with `-X` to enable the graphical interface
         ```bash
         ssh -X r1-base
         ```
